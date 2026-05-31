@@ -40,6 +40,35 @@ docker-compose down -v
 docker-compose up --build
 ```
 
+## Lancement sans Docker (manuel)
+
+Si Docker n'est pas disponible, il est possible de lancer le projet manuellement.
+
+### Prérequis à installer
+- Python 3.11
+- Node.js 20
+- PostgreSQL (créer une base `stock_db` avec user `stock_user` / password `stock_pass`)
+
+### Terminal 1 — Backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+DATABASE_URL=postgresql://stock_user:stock_pass@localhost:5432/stock_db python run.py
+```
+
+L'API est disponible sur http://localhost:5000
+
+### Terminal 2 — Frontend
+
+```bash
+cd frontend
+npm install
+VITE_API_URL=http://localhost:5000 npm run dev
+```
+
+L'interface est disponible sur http://localhost:5173
+
 ## API REST
 
 | Méthode | Route | Description |
